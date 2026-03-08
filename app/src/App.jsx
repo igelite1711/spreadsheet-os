@@ -11,6 +11,8 @@ import InvoiceView from './components/views/InvoiceView.jsx';
 import InventoryView from './components/views/InventoryView.jsx';
 import RecordModal from './components/RecordModal.jsx';
 
+import { Toaster } from 'sonner';
+
 const VIEW_COMPONENTS = {
   table: TableView,
   kanban: KanbanView,
@@ -55,6 +57,7 @@ export default function App() {
 
   return (
     <div className="flex flex-col h-screen overflow-hidden" style={{ background: 'var(--c-bg)' }}>
+      <Toaster theme="dark" position="bottom-right" richColors toastOptions={{ style: { background: 'rgba(17,26,20,0.95)', border: '1px solid rgba(0,255,136,0.2)', color: '#fff' } }} />
       <Header onToggleSidebar={() => setSidebarOpen(o => !o)} sidebarOpen={sidebarOpen} />
 
       {showUploader ? (

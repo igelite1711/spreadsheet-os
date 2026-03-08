@@ -5,6 +5,7 @@ import {
   Chrome, Sheet, Grid3x3
 } from 'lucide-react';
 import { useStore } from '../store/useStore.js';
+import { toast } from 'sonner';
 
 const SAMPLE_DATASETS = [
   { label: 'Sales CRM', description: 'Lead pipeline with contacts, deals & status', emoji: '👥' },
@@ -31,6 +32,7 @@ export default function FileUploader() {
 
     if (!isValid) {
       setError('Please upload a CSV or TSV file. Excel files — save as CSV first.');
+      toast.error('Invalid file format');
       return;
     }
 
@@ -40,6 +42,7 @@ export default function FileUploader() {
     Papa.parse(file, {
       header: false,
       skipEmptyLines: true,
+      worker: true,  // Perform parsing in a background thread to prevent UI freezing
       complete: (results) => {
         const rawData = results.data;
         if (!rawData || rawData.length < 2) {
@@ -52,10 +55,12 @@ export default function FileUploader() {
         const rows = rawData.slice(1);
         loadData(headers, rows, { title: file.name.replace(/\.(csv|tsv|txt)$/i, ''), source: 'CSV Upload' });
         setIsProcessing(false);
+        toast.success(`Successfully loaded ${rows.length} records!`, { icon: '✨' });
       },
       error: (err) => {
         setError(`Failed to parse file: ${err.message}`);
         setIsProcessing(false);
+        toast.error('Failed to parse file');
       },
     });
   }, [loadData]);
