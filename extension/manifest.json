@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "SpreadsheetOS — Turn Any Spreadsheet Into Software",
+  "short_name": "SpreadsheetOS",
+  "description": "Instantly convert Google Sheets and Excel into CRMs, Kanban boards, dashboards, and more. No migration. No coding.",
+  "version": "1.0.0",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SpreadsheetOS",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://docs.google.com/spreadsheets/*",
+        "https://excel.cloud.microsoft/*",
+        "https://onedrive.live.com/*excel*",
+        "https://*.sharepoint.com/*excel*",
+        "https://airtable.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "storage",
+    "tabs",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://docs.google.com/*",
+    "https://excel.cloud.microsoft/*",
+    "https://onedrive.live.com/*",
+    "https://*.sharepoint.com/*",
+    "https://airtable.com/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*", "content.css"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

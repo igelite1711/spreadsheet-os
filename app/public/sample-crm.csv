@@ -1,0 +1,16 @@
+Name,Email,Company,Status,Amount,Date,Phone,Notes
+Alice Johnson,alice@techcorp.com,TechCorp Inc.,Won,$12500,2024-03-15,+1-555-0101,Closed after 3 meetings
+Bob Martinez,bob@startup.io,Startup.io,Negotiation,$8900,2024-03-18,+1-555-0102,Needs enterprise pricing
+Carol Williams,carol@enterprise.co,Enterprise Co.,Qualified,$45000,2024-03-20,+1-555-0103,Big opportunity
+David Chen,david@devhouse.com,DevHouse,Contacted,$3200,2024-03-22,+1-555-0104,Awaiting response
+Emma Davis,emma@globalinc.com,Global Inc.,Won,$22000,2024-02-28,+1-555-0105,Fast close
+Frank Thompson,frank@retail.net,Retail Net,Lost,$5500,2024-02-14,+1-555-0106,Went with competitor
+Grace Kim,grace@fintech.app,FinTech App,New,$18000,2024-03-25,+1-555-0107,Inbound lead
+Henry Brown,henry@cloudco.io,CloudCo,Negotiation,$31500,2024-03-10,+1-555-0108,Legal review pending
+Isabella Garcia,isabella@media.com,Media Corp,Won,$9750,2024-03-01,+1-555-0109,Upsell opportunity
+James Wilson,james@logistics.co,Logistics Co.,Contacted,$14200,2024-03-12,+1-555-0110,Demo scheduled
+Katherine Lee,kat@healthtech.io,HealthTech,Qualified,$67000,2024-03-08,+1-555-0111,High priority
+Liam Anderson,liam@agency.co,Creative Agency,Lost,$2800,2024-01-30,+1-555-0112,Budget constraints
+Maria Rodriguez,maria@saasco.com,SaaS Co.,Won,$19500,2024-02-20,+1-555-0113,Annual contract
+Nathan Park,nathan@ecomm.io,E-Commerce Inc.,New,$8100,2024-03-26,+1-555-0114,Referral from Alice
+Olivia Brown,olivia@consulting.co,Consulting Group,Negotiation,$52000,2024-03-05,+1-555-0115,Multi-year deal
